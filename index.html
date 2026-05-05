@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPRISE D'ACTIVITÉ - MGR CONDUITE</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://r.jina.ai/i/9719f967919e48718991206f3630f9ec">
+    
+    <style>
+        :root {
+            --tpg-orange: #FD5312;
+            --tpg-blue: #004996;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --red-600: #dc2626;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 768px) { body { padding: 32px; } }
+
+        .max-w-6xl { max-width: 72rem; margin: 0 auto; width: 100%; }
+        .card-wrapper {
+            background: white;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,.1);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        header {
+            background-color: var(--tpg-orange);
+            padding: 24px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-family: Arial Black, Arial, sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            background-color: var(--gray-100);
+            border-bottom: 1px solid var(--gray-200);
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 16px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: none;
+            border: none;
+            border-bottom: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-btn.active {
+            border-bottom: 4px solid var(--tpg-orange);
+            color: var(--tpg-orange);
+            background-color: #fff;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.1);
+            border-top: 4px solid var(--tpg-orange);
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--tpg-orange);
+            margin-bottom: 16px;
+        }
+
+        .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+        @media (min-width: 768px) { 
+            .grid-cols-2 { grid-template-columns: repeat(2, 1fr); } 
+            .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+            .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        label { display: block; font-size: 12px; font-weight: 700; color: var(--gray-700); margin-bottom: 4px; }
+        
+        select, input, textarea {
+            width: 100%;
+            border: 1px solid var(--gray-200);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            background-color: white;
+        }
+
+        select.invalid {
+            border: 2px solid var(--red-600);
+            background-color: #fff5f5;
+        }
+
+        .preview-box {
+            border: 3px solid var(--tpg-orange);
+            padding: 25px;
+            border-radius: 8px;
+            background: white;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .btn-row { display: flex; gap: 8px; margin-top: 24px; margin-bottom: 40px; }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .btn-gray { background: var(--gray-500); color: white; }
+        .btn-orange { background: var(--tpg-orange); color: white; flex: 1; }
+
+        .hidden { display: none !important; }
+
+        footer {
+            margin-top: auto;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--gray-500);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body>
+
+<div class="max-w-6xl no-print">
+    <div class="card-wrapper">
+        <header><h1 class="header-title">Reprise d'Activité</h1></header>
+        <nav>
+            <button onclick="changeCat('BUS')" id="btn-BUS" class="nav-btn active">1. Autobus / Trolleybus</button>
+            <button onclick="changeCat('MULTI')" id="btn-MULTI" class="nav-btn">2. Multi Mains</button>
+            <button onclick="changeCat('TRAM')" id="btn-TRAM" class="nav-btn">3. Tramway</button>
+            <button onclick="changeCat('MED')" id="btn-MED" class="nav-btn">4. Médecin conseil</button>
+        </nav>
+    </div>
+</div>
+
+<div class="max-w-6xl">
+    <div class="panel no-print">
+        <h2 id="panel-cat-title" class="panel-title">REPRISE POUR : Autobus/Trolleybus</h2>
+        
+        <div id="main-form-area">
+            <div class="grid grid-cols-2" style="margin-bottom:15px">
+                <div>
+                    <label>Manager de conduite</label>
+                    <select id="f_manager" onchange="updateAll()" required>
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="Pierre">Pierre</option>
+                        <option value="Paule">Paule</option>
+                        <option value="Tic">Tic</option>
+                        <option value="Tac">Tac</option>
+                        <option value="Toc">Toc</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="margin-top:15px">
+                <div><label>Matricule</label><input type="number" id="f_matricule" onkeyup="updateAll()"></div>
+                <div><label>Nom et Prénom</label><input type="text" id="f_nom" onkeyup="updateAll()"></div>
+            </div>
+
+            <div class="grid grid-cols-4" style="margin-top:15px">
+                <div>
+                    <label>Type de reprise</label>
+                    <select id="f_type" onchange="updateAll()" required>
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="Retour au travail">Retour au travail</option>
+                        <option value="Autoformation">Autoformation</option>
+                        <option value="Accompagnement">Accompagnement</option>
+                        <option value="Remise à niveau">Remise à niveau</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Dépôt(s)</label>
+                    <select id="f_depot" onchange="updateAll()" required>
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="Dépôt En-Chardon">Dépôt En-Chardon</option>
+                        <option value="Dépôt Bachet">Dépôt Bachet</option>
+                        <option value="Dépôt Jonction">Dépôt Jonction</option>
+                    </select>
+                </div>
+                <div id="qualif-standard-container">
+                    <label>Qualification</label>
+                    <select id="f_qualif_select" onchange="updateAll()" required></select>
+                </div>
+                <div>
+                    <label>Pourcentage de la reprise</label>
+                    <select id="f_pourcent" onchange="toggleRestrictions(); updateAll();" required>
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="10%">10%</option><option value="20%">20%</option><option value="30%">30%</option>
+                        <option value="40%">40%</option><option value="50%">50%</option><option value="60%">60%</option>
+                        <option value="70%">70%</option><option value="80%">80%</option><option value="90%">90%</option>
+                        <option value="100%">100%</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="restriction-horaire-container" class="mt-4 hidden">
+                <label>Restrictions horaires</label>
+                <select id="f_restriction_horaire" onchange="updateAll()">
+                    <option value="" disabled selected>Sélectionner</option>
+                    <option value="Aucune">Aucune</option>
+                    <option value="Max 4h le matin 7:00-11:00">Max 4h le matin 7:00-11:00</option>
+                    <option value="Max 4h le matin 12:00-16:00">Max 4h le matin 12:00-16:00</option>
+                </select>
+            </div>
+
+            <div id="med-fields" class="hidden">
+                <div class="grid grid-cols-3" style="margin-top:15px">
+                    <div><label>Qualification Médecin :</label><select id="f_med_qualif" onchange="updateAll()"><option value="" disabled selected>Sélectionner</option><option value="B80 P/G">B80 P/G</option><option value="B80 G">B80 G</option><option value="TM">TM</option></select></div>
+                    <div><label>Perfectionnement :</label><select id="f_med_perf" onchange="updateAll()"><option value="" disabled selected>Sélectionner</option><option value="Perfectionnement avec passagers">Perfectionnement avec passagers</option><option value="Perfectionnement sans passagers">Perfectionnement sans passagers</option></select></div>
+                    <div>
+                        <label>Restrictions Médicales :</label>
+                        <select id="f_med_restric" onchange="updateAll()">
+                            <option value="" disabled selected>Sélectionner</option>
+                            <option value="Aucune">Aucune</option>
+                            <option value="Max 2h de conduite">Max 2h de conduite</option>
+                            <option value="Max 3h de conduite">Max 3h de conduite</option>
+                            <option value="Max 4h de conduite">Max 4h de conduite</option>
+                            <option value="Max 5h de conduite">Max 5h de conduite</option>
+                            <option value="Max 6h de conduite">Max 6h de conduite</option>
+                            <option value="Max 7h de conduite">Max 7h de conduite</option>
+                            <option value="Max 8h de conduite">Max 8h de conduite</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="margin-top:15px">
+                <div><label>Absent(e) depuis le :</label><input type="date" id="f_date_abs" onchange="updateAll()"></div>
+                <div><label>Date de reprise souhaitée :</label><input type="date" id="f_date_rep" onchange="updateAll()"></div>
+            </div>
+
+            <div class="grid grid-cols-2" style="margin-top:15px">
+                <div>
+                    <label>Visite médicale nécessaire :</label>
+                    <select id="f_visite" onchange="toggleVisite(); updateAll();" required>
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="non">Non</option>
+                        <option value="oui">Oui</option>
+                    </select>
+                </div>
+                <div><label>Permis & OACP valides :</label><select id="f_permis" onchange="updateAll()" required><option value="" disabled selected>Sélectionner</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+            </div>
+
+            <div id="visite-oui-container" class="mt-4 hidden">
+                <label>100 heures minimum de conduite</label>
+                <select id="f_100_heures" onchange="updateAll()">
+                    <option value="" disabled selected>Sélectionner</option>
+                    <option value="Pas besoin de remise à niveau">Pas besoin de remise à niveau</option>
+                    <option value="Autoformation">Autoformation</option>
+                    <option value="Remise à niveau avec clients">Remise à niveau avec clients</option>
+                    <option value="Remise à niveau sans clients">Remise à niveau sans clients</option>
+                </select>
+            </div>
+
+            <div id="tram-specifics" class="grid grid-cols-2 hidden" style="margin-top:15px; background:#f9f9f9; padding:10px; border-radius:8px">
+                <div><label>Conduite avec passagers :</label><select id="f_tram_passagers" onchange="updateAll()"><option value="" disabled selected>Sélectionner</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+                <div>
+                    <label>Motif formation Tram</label>
+                    <select id="f_tram_motif" onchange="updateAll()">
+                        <option value="" disabled selected>Sélectionner</option>
+                        <option value="Connaissances des véhicules">Connaissances des véhicules</option>
+                        <option value="Perfectionnement conduite">Perfectionnement conduite</option>
+                        <option value="Perfectionnement théorique / PETW-PCT">Perfectionnement théorique / PETW-PCT</option>
+                        <option value="Reconnaissance des lignes">Reconnaissance des lignes</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="formation-days-container" class="mt-4">
+                <label>Jour(s) de formation</label>
+                <select id="f_jours_formation" onchange="updateAll()" required>
+                    <option value="" disabled selected>Sélectionner</option>
+                    <option value="1 jour de formation">1 jour de formation</option><option value="2 jours de formation">2 jours de formation</option><option value="3 jours de formation">3 jours de formation</option><option value="4 jours de formation">4 jours de formation</option><option value="5 jours de formation">5 jours de formation</option>
+                </select>
+            </div>
+
+            <div class="mt-4">
+                <label>Remarques / Demandes particulières :</label>
+                <textarea id="f_remarques" rows="3" onkeyup="updateAll()"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="preview-box" id="mail-preview">En attente de saisie...</div>
+
+    <div class="btn-row no-print">
+        <button onclick="resetForm()" class="btn btn-gray">Vider</button>
+        <button onclick="generateMail()" class="btn btn-orange">Générer le mail</button>
+    </div>
+</div>
+
+<footer class="no-print">
+    TPG FORMATION - © 2026 - Document de suivi interne
+</footer>
+
+<script>
+    let currentCat = 'BUS';
+    const qualifs = {
+        'BUS': ['Autobus', 'Trolleybus'],
+        'MULTI': ['Autobus / Trolleybus', 'Autobus / Tramway', 'Autobus / Trolleybus / Tramway', 'Trolleybus / Tramway'],
+        'TRAM': ['Tramway B80', 'Tramway Cityrunner', 'Tango']
+    };
+
+    function changeCat(cat) {
+        currentCat = cat;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-' + cat).classList.add('active');
+        
+        const allSelects = document.querySelectorAll('select');
+        allSelects.forEach(s => {
+            s.classList.remove('invalid');
+            s.required = false; 
+        });
+
+        document.getElementById('med-fields').classList.add('hidden');
+        document.getElementById('qualif-standard-container').classList.remove('hidden');
+        document.getElementById('tram-specifics').classList.add('hidden');
+        document.getElementById('formation-days-container').classList.remove('hidden');
+
+        ['f_manager', 'f_type', 'f_depot', 'f_pourcent', 'f_visite', 'f_permis'].forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.required = true;
+        });
+
+        const qualSelect = document.getElementById('f_qualif_select');
+        qualSelect.innerHTML = '<option value="" disabled selected>Sélectionner</option>';
+        if(qualifs[cat]) {
+            qualifs[cat].forEach(q => {
+                let opt = document.createElement('option'); opt.value = q; opt.innerText = q; qualSelect.appendChild(opt);
+            });
+        }
+
+        if(cat === 'BUS' || cat === 'MULTI') {
+            document.getElementById('panel-cat-title').innerText = cat === 'BUS' ? "REPRISE POUR : Autobus/Trolleybus" : "REPRISE POUR : Multi mains";
+            document.getElementById('f_qualif_select').required = true;
+            document.getElementById('f_jours_formation').required = true;
+        }
+        else if(cat === 'TRAM') { 
+            document.getElementById('panel-cat-title').innerText = "REPRISE POUR : Tramway"; 
+            document.getElementById('tram-specifics').classList.remove('hidden'); 
+            document.getElementById('f_qualif_select').required = true;
+            document.getElementById('f_jours_formation').required = true;
+            document.getElementById('f_tram_passagers').required = true;
+            document.getElementById('f_tram_motif').required = true;
+        }
+        else if(cat === 'MED') { 
+            document.getElementById('panel-cat-title').innerText = "REPRISE POUR : Médecin conseil"; 
+            document.getElementById('qualif-standard-container').classList.add('hidden'); 
+            document.getElementById('med-fields').classList.remove('hidden'); 
+            document.getElementById('formation-days-container').classList.add('hidden');
+            document.getElementById('f_med_qualif').required = true;
+            document.getElementById('f_med_perf').required = true;
+            document.getElementById('f_med_restric').required = true;
+            document.getElementById('f_type').required = false;
+        }
+
+        toggleRestrictions(); toggleVisite(); updateAll();
+    }
+
+    function toggleRestrictions() {
+        const pct = document.getElementById('f_pourcent').value;
+        const restContainer = document.getElementById('restriction-horaire-container');
+        const s = document.getElementById('f_restriction_horaire');
+        if ((currentCat === 'BUS' || currentCat === 'MULTI') && pct !== "") {
+            restContainer.classList.remove('hidden');
+            s.required = true;
+        } else {
+            restContainer.classList.add('hidden');
+            s.required = false;
+        }
+    }
+
+    function toggleVisite() {
+        const v = document.getElementById('f_visite').value;
+        const s = document.getElementById('f_100_heures');
+        if (v === 'oui') {
+            document.getElementById('visite-oui-container').classList.remove('hidden');
+            s.required = true;
+        } else {
+            document.getElementById('visite-oui-container').classList.add('hidden');
+            s.required = false;
+        }
+    }
+
+    function b(text) { return text ? `<b>${text}</b>` : "<b>_____</b>"; }
+
+    function updateAll() {
+        document.querySelectorAll('select').forEach(s => { if(s.value !== "") s.classList.remove('invalid'); });
+
+        const mgr = b(document.getElementById('f_manager').value);
+        const mat = b(document.getElementById('f_matricule').value);
+        const nom = b(document.getElementById('f_nom').value);
+        const depot = b(document.getElementById('f_depot').value);
+        const d_abs = b(document.getElementById('f_date_abs').value);
+        const d_rep = b(document.getElementById('f_date_rep').value);
+        const rem = b(document.getElementById('f_remarques').value || "Aucune");
+        const vis = b(document.getElementById('f_visite').value.toUpperCase());
+        const per = b(document.getElementById('f_permis').value.toUpperCase());
+        const j_form = b(document.getElementById('f_jours_formation').value);
+        const p_cent = b(document.getElementById('f_pourcent').value);
+        const restrH = b(document.getElementById('f_restriction_horaire').value);
+        const h100 = b(document.getElementById('f_100_heures').value);
+
+        let header = currentCat === 'BUS' ? "REPRISE D'ACTIVITÉ : AUTOBUS / TROLLEYBUS" :
+                     currentCat === 'MULTI' ? "REPRISE D'ACTIVITÉ : MULTI MAINS" :
+                     currentCat === 'TRAM' ? "REPRISE D'ACTIVITÉ : TRAMWAY" : "REPRISE D'ACTIVITÉ : MÉDECIN CONSEIL";
+
+        let content = `<strong>${header}</strong><br><br>Manager : ${mgr}<br>`;
+
+        if(currentCat === 'MED') {
+            const q = b(document.getElementById('f_med_qualif').value);
+            const perf = b(document.getElementById('f_med_perf').value);
+            const resMed = b(document.getElementById('f_med_restric').value);
+            content += `Agent : ${mat} - ${nom}<br>Dépôt : ${depot}<br>Reprise souhaitée : ${d_rep}<br>Pourcentage : ${p_cent}<br>Qualification : ${q}<br>Restrictions Médicales : ${resMed}<br>Visite médicale : ${vis}<br>Besoins : Examen (${perf})<br>Remarques : ${rem}`;
+        } else {
+            const q = b(document.getElementById('f_qualif_select').value);
+            const type = b(document.getElementById('f_type').value);
+            const restrLine = (currentCat === 'BUS' || currentCat === 'MULTI') ? `Restrictions Horaires : ${restrH}<br>` : "";
+            const h100Line = (document.getElementById('f_visite').value === 'oui') ? `100h conduite : ${h100}<br>` : "";
+            const tramLine = (currentCat === 'TRAM') ? `Motif formation : ${b(document.getElementById('f_tram_motif').value)}<br>Passagers : ${b(document.getElementById('f_tram_passagers').value.toUpperCase())}<br>` : "";
+            
+            content += `Agent : ${mat} - ${nom}<br>Dépôt : ${depot}<br>Type : ${type}<br>Durée : ${j_form}<br>Absent(e) depuis : ${d_abs}<br>Date reprise : ${d_rep}<br>Qualification : ${q}<br>Pourcentage : ${p_cent}<br>${restrLine}${h100Line}${tramLine}Visite médicale : ${vis}<br>Permis/OACP : ${per}<br>Remarques : ${rem}`;
+        }
+
+        document.getElementById('mail-preview').innerHTML = content;
+    }
+
+    function generateMail() {
+        const selects = document.querySelectorAll('select[required]');
+        let isFormValid = true;
+        let firstInvalid = null;
+
+        selects.forEach(s => {
+            if (s.closest('.hidden') === null) {
+                if (s.value === "") {
+                    s.classList.add('invalid');
+                    isFormValid = false;
+                    if (!firstInvalid) firstInvalid = s;
+                } else {
+                    s.classList.remove('invalid');
+                }
+            }
+        });
+
+        if (!isFormValid) {
+            alert("Veuillez remplir tous les champs obligatoires (en rouge) avant de générer le mail.");
+            if(firstInvalid) firstInvalid.focus();
+            return;
+        }
+
+        const mat = document.getElementById('f_matricule').value || "00000";
+        const nom = document.getElementById('f_nom').value || "Agent";
+        let body = document.getElementById('mail-preview').innerText; 
+        const subject = encodeURIComponent(`Reprise d'activité - ${mat} ${nom}`);
+        let to = (currentCat === 'MED') ? "examinationtw@tpg.ch" : "planification@tpg.ch";
+        window.location.href = `mailto:${to}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    }
+
+    function resetForm() { location.reload(); }
+    window.onload = () => changeCat('BUS');
+</script>
+
+</body>
+</html>
